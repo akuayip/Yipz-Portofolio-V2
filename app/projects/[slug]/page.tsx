@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
-    <article className="case-study">
+    <article className="case-study" data-project={project.slug}>
       <header className="case-hero shell">
         <Link href="/projects" className="back-link"><ArrowLeft size={16} /> All projects</Link>
         <div className="case-title-row">
@@ -43,6 +43,9 @@ export default async function ProjectPage({ params }: Props) {
               )}
             </div>
             <h1>{project.title}</h1><p>{project.tagline}</p>
+            {project.links?.repository && (
+              <a href={project.links.repository} className="text-link case-repository">View GitHub repository <ArrowUpRight size={15} aria-hidden="true" /></a>
+            )}
           </div>
           <span className="case-index">{project.index}</span>
         </div>

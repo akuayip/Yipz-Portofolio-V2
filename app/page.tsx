@@ -17,7 +17,7 @@ export default function Home() {
             particleCount={110}
             particleSpread={12}
             speed={0.06}
-            particleColors={["#b65329", "#c97852", "#8f6a58"]}
+            particleColors={["#b88af7", "#9673b8", "#705781"]}
             alphaParticles
             particleBaseSize={72}
             sizeRandomness={0.75}

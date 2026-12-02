@@ -1,0 +1,149 @@
+.profile {
+  padding-top: clamp(36px, 6vw, 80px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, .75fr);
+  gap: clamp(24px, 5vw, 76px);
+  align-items: end;
+  padding-bottom: clamp(32px, 6vw, 72px);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(2.7rem, 6.6vw, 6.55rem);
+  font-weight: 550;
+  line-height: .96;
+  letter-spacing: -.065em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lead {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.8vw, 1.22rem);
+  margin: 22px 0 0;
+}
+
+.facts, .outcome, .next a {
+  border: 1px solid var(--border);
+  border-radius: 3px 24px 3px 3px;
+  background: var(--surface);
+  padding: clamp(16px, 2.8vw, 30px);
+}
+
+.facts {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.facts dt, .next span {
+  color: var(--muted);
+  font-family: var(--font-mono), monospace;
+  font-size: .73rem;
+}
+
+.facts dd {
+  margin: 3px 0 0;
+  font-weight: 600;
+}
+
+.body {
+  display: grid;
+  max-width: 72ch;
+  gap: clamp(26px, 4vw, 46px);
+  margin: clamp(30px, 5vw, 60px) 0;
+}
+
+.body h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  letter-spacing: -.035em;
+}
+
+.body p, .body ul {
+  margin: 0;
+  color: var(--muted);
+}
+
+.body ul {
+  padding-left: 21px;
+}
+
+.body li + li {
+  margin-top: 12px;
+}
+
+.body .appContributions {
+  padding: 0;
+  list-style: none;
+}
+
+.appContributions li {
+  border-top: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+.appContributions a {
+  min-height: 44px;
+  margin-bottom: 4px;
+}
+
+.tags, .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.tags span {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 4px 9px;
+  font-size: .85rem;
+}
+
+.links a {
+  min-height: 44px;
+}
+
+.next {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 94ch;
+}
+
+.next a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.next span {
+  grid-column: 1 / -1;
+}
+
+.next a:only-child {
+  grid-column: 1 / -1;
+}
+
+.next a:hover {
+  border-color: var(--accent);
+}
+
+.profile a:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .hero, .next {
+    grid-template-columns: 1fr;
+  }
+}

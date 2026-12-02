@@ -1,0 +1,58 @@
+#main-content {
+  --wash: #291c38;
+  --wash-position: 90% 0%;
+  --paper-dot: rgb(184 138 247 / 15%);
+  --paper-line: rgb(184 138 247 / 4%);
+  --paper-pitch: 28px;
+  --paper-grid: calc(var(--paper-pitch) * 4);
+  --paper-texture: radial-gradient(circle at 1px 1px, var(--paper-dot) 1px, transparent 1.35px);
+  background-color: var(--background);
+  background-image:
+    var(--paper-texture),
+    linear-gradient(to right, var(--paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--paper-line) 1px, transparent 1px),
+    radial-gradient(ellipse min(72vw, 980px) 640px at var(--wash-position), var(--wash), transparent 80%),
+    radial-gradient(ellipse min(60vw, 820px) 700px at 0% 48%, #21182d, transparent 85%);
+  background-size: var(--paper-pitch) var(--paper-pitch), var(--paper-grid) var(--paper-grid), var(--paper-grid) var(--paper-grid), auto, auto;
+}
+
+#main-content:has(> .hero) {
+  --wash: #342145;
+  --wash-position: 86% 220px;
+  --paper-dot: rgb(184 138 247 / 11%);
+}
+
+#main-content:has(> [data-experience-page]) {
+  --wash-position: 12% 0%;
+}
+
+@media (max-width: 680px) {
+  #main-content {
+    --paper-pitch: 24px;
+    background-image:
+      var(--paper-texture),
+      radial-gradient(ellipse 90vw 520px at var(--wash-position), color-mix(in srgb, var(--wash) 76%, var(--background)), transparent 86%),
+      radial-gradient(ellipse 68vw 540px at 0% 45%, #21182d, transparent 86%);
+    background-size: var(--paper-pitch) var(--paper-pitch), auto, auto;
+  }
+
+  .contact-page h1 {
+    text-wrap: balance;
+  }
+
+  .contact-page h1 br {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  #main-content {
+    background: Canvas;
+  }
+}

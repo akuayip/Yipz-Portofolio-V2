@@ -8,9 +8,9 @@ export default function ProjectsPage() {
   return (
     <section className="page-shell shell">
       <div className="page-intro">
-        <p className="eyebrow">SELECTED PROJECTS · 2025–2026</p>
+        <p className="eyebrow">SELECTED PROJECTS</p>
         <h1>A record of learning,<br />building, and research.</h1>
-        <p>Six selected projects across AI/ML research, iOS product development, web systems, and data visualization.</p>
+        <p>{portfolioProjects.length} selected projects across AI/ML research, iOS product development, web systems, and data visualization.</p>
       </div>
       <ProjectFilter projects={portfolioProjects} />
     </section>

@@ -8,6 +8,7 @@ import { profile } from "@/content/profile";
 
 const links = [
   { href: "/projects", label: "Projects" },
+  { href: "/experience", label: "Experience" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -38,6 +39,7 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={path.startsWith(link.href) ? "active" : ""}
+              aria-current={path === link.href ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               {link.label}

@@ -12,6 +12,7 @@ export function SiteFooter() {
         <div className="footer-links">
           <Link href="/contact">Start a conversation</Link>
           <Link href="/projects">Explore the work</Link>
+          <Link href="/experience">Experience</Link>
         </div>
       </div>
       <div className="shell footer-bottom">

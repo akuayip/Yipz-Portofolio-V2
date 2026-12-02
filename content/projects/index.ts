@@ -3,6 +3,9 @@ import type { Project, ProjectCategory, ProjectStatus } from "./types";
 const pending =
   "This section is ready for verified project context, decisions, implementation details, and personal contributions.";
 const dummyMedia = "/dummy.jpeg";
+const projectImagePlaceholder: Project["media"] = [
+  { src: dummyMedia, title: "Project image placeholder", caption: "Project screenshots will be added later.", alt: "Placeholder for the project image" },
+];
 
 type ProjectSeed = {
   slug: string;
@@ -34,8 +37,11 @@ const seeds: ProjectSeed[] = [
   { slug: "fisharee-fish-segmentation-classification", title: "FiSharee — Fish Segmentation and Classification", tagline: "A computer vision project for segmenting and classifying fish imagery.", domain: "Computer Vision", categories: ["AI / ML", "Computer Vision"], technologies: ["Image Segmentation", "Classification", "Computer Vision"], status: "prototype", projectType: "group", featured: true },
   { slug: "foammy-skincare-product-comparison", title: "Foammy — Skincare Product Comparison", tagline: "A skincare decision-support app that combines product comparison with a photo-based progress journal.", domain: "iOS Product", categories: ["Mobile"], technologies: ["SwiftUI", "UIKit", "Clean Architecture"], status: "prototype", featured: true },
   { slug: "heltek-stretch-reminder", title: "Heltek", tagline: "A wellbeing app that reminds users to stretch after long periods of focused computer work.", domain: "Digital Wellbeing", categories: ["Mobile"], technologies: [], status: "prototype" },
-  { slug: "vitalcam", title: "VitalCam", tagline: "A project record awaiting verified scope, implementation details, and supporting evidence.", domain: "Computer Vision", categories: ["AI / ML", "Computer Vision"], technologies: [], status: "research" },
+  { slug: "vitalcam", title: "Remote Photoplethysmography (rPPG) - Non-Contact Vital Sign Monitoring", tagline: "Estimating heart rate and breathing rate from webcam video.", domain: "Computer Vision", categories: ["AI / ML", "Computer Vision"], technologies: ["Python", "OpenCV", "MediaPipe", "NumPy", "Signal Processing"], status: "prototype", projectType: "group" },
   { slug: "traditional-building-segmentation-yolo", title: "Traditional Building Segmentation using YOLO", tagline: "A YOLO-based computer vision project for segmenting traditional buildings.", domain: "Computer Vision", categories: ["AI / ML", "Computer Vision"], technologies: ["YOLO", "Image Segmentation", "Computer Vision"], status: "research", featured: true },
+  { slug: "friends", title: "frienDS", tagline: "An iOS project.", domain: "iOS Product", categories: ["Mobile"], technologies: ["iOS"] },
+  { slug: "journeo-travel-document-extraction", title: "Journeo", tagline: "An iOS app that extracts metadata from travel documents.", domain: "Document AI", categories: ["AI / ML", "Mobile"], technologies: ["iOS", "LLM"], projectType: "group" },
+  { slug: "personal-portfolio-2025", title: "Personal Portfolio Website — 2025", tagline: "A responsive personal portfolio built with Next.js.", domain: "Web Development", categories: ["Web"], technologies: ["Next.js", "React", "Tailwind CSS"], status: "prototype" },
 ];
 
 const sectionTitles = [
@@ -287,8 +293,9 @@ const projectOverrides: Record<string, Partial<Project>> = {
         alt: "Peta Investasi Indonesia infographic and Tableau dashboard",
       },
     ],
+    links: { repository: "https://github.com/akuayip/fdi-ddi-dashboard" },
     contributions: [
-      "Led the project direction and coordinated the transformation of investment data into a clear infographic, interactive dashboard, and supporting presentation.",
+      "Led the project direction and contributed directly to the written report and poster, translating the team’s analysis into a visual summary.",
     ],
     sections: {
       problem: {
@@ -296,6 +303,10 @@ const projectOverrides: Record<string, Partial<Project>> = {
         body: [
           "Investment data across years, sectors, and regions can be difficult to interpret when presented only as raw tables. The project translates PMA and PMDN data into a visual narrative that makes major patterns and comparisons easier to understand.",
         ],
+      },
+      research: {
+        title: "Data source and scope",
+        body: ["The team used investment data from Indonesia’s investment authority (BKPM) covering 2017–2024. The repository includes source data organized by investment type, with breakdowns by sector, investor country, and province."],
       },
       solution: {
         title: "Key features",
@@ -314,10 +325,46 @@ const projectOverrides: Record<string, Partial<Project>> = {
       },
     },
   },
+  "lstm-vs-gru-stock-prediction": {
+    title: "LSTM vs GRU for Stock Market Prediction",
+    tagline: "Comparing LSTM and GRU to forecast Indonesia’s LQ45 stock index.",
+    summary: "The team trained and compared two recurrent neural networks on historical LQ45 closing prices. GRU had lower RMSE and MAPE in the reported evaluation.",
+    year: "2025",
+    projectType: "group",
+    role: "Project Leader & Design Researcher",
+    contentStatus: "verified",
+    technologies: ["PyTorch", "LSTM", "GRU", "Pandas", "yfinance", "scikit-learn"],
+    contributions: ["Led the team and contributed to the research design for the LSTM–GRU comparison."],
+    metrics: [
+      { label: "GRU RMSE", value: "9.80", context: "LSTM comparison: 10.86", verified: true },
+      { label: "GRU MAPE", value: "0.84%", context: "LSTM comparison: 0.94%", verified: true },
+    ],
+    published: true,
+    media: projectImagePlaceholder,
+    links: { repository: "https://github.com/akuayip/lstm-vs-gru-stock-prediction" },
+    sections: {
+      research: {
+        title: "Dataset and evaluation setup",
+        body: ["The notebooks use daily closing prices for the LQ45 index (^JKLQ45) from Yahoo Finance. The documented split allocates 70% for training, 20% for validation, and 10% for final testing."],
+      },
+      implementation: {
+        title: "Forecasting approach",
+        body: ["Both models use stacked recurrent layers, layer normalization, dropout, and a dense prediction head in PyTorch. The team tested different input window lengths, learning rates, batch sizes, and training durations before comparing forecasts with actual closing prices."],
+      },
+      validation: {
+        title: "Evaluation results",
+        body: ["The reported results favored GRU on both error measures shown above. The repository contains separate result spreadsheets and a notebook that plots the predictions from both models against the observed closing prices."],
+      },
+    },
+  },
   "heltek-stretch-reminder": {
+    domain: "iOS Product",
+    technologies: ["iOS"],
+    tagline: "An iOS app that reminds users to stretch after long sessions of computer work.",
     summary:
       "An app that reminds users to take a stretching break after spending a long time focused in front of a laptop or computer.",
-    contentStatus: "draft",
+    published: true,
+    media: projectImagePlaceholder,
     sections: {
       problem: {
         title: "Background / problem statement",
@@ -328,16 +375,93 @@ const projectOverrides: Record<string, Partial<Project>> = {
     },
   },
   vitalcam: {
-    summary:
-      "A placeholder case study for VitalCam. Its description, problem statement, features, tech stack, personal contribution, and results still require verified project information.",
-    contentStatus: "draft",
-    contributions: ["Personal role and contribution details pending verification."],
+    summary: "A Python desktop prototype that estimates heart rate from color changes in the forehead and breathing rate from shoulder motion, using a standard webcam.",
+    year: "2025",
+    role: "Project Team Member",
+    contributions: ["Worked on the group project that combined webcam capture, signal processing, and a desktop monitoring interface."],
+    contentStatus: "verified",
+    published: true,
+    media: projectImagePlaceholder,
+    links: { repository: "https://github.com/akuayip/remote-photopletysmography" },
     sections: {
       problem: {
-        title: "Background / problem statement",
-        body: ["Verified project context has not been added yet."],
+        title: "Research question",
+        body: ["Can a standard webcam capture enough of the changes in facial skin color to estimate heart rate in real time?"],
+      },
+      solution: {
+        title: "Two signals from one camera",
+        body: ["The desktop dashboard shows the webcam feed, signal plots, and estimated rates. The two measurements use separate processing paths."],
+        bullets: [
+          "Heart rate — tracks a forehead region, averages its RGB values over time, and uses the Plane-Orthogonal-to-Skin (POS) method and band-pass filtering to isolate a pulse signal.",
+          "Breathing rate — uses MediaPipe pose landmarks to track vertical shoulder motion. Smoothing and band-pass filtering help isolate the breathing pattern.",
+        ],
+      },
+      implementation: {
+        title: "Technical implementation",
+        body: ["OpenCV handles webcam frames, MediaPipe detects face and body landmarks, and NumPy supports numerical processing. Separate Python modules handle the pulse and respiration signals before the results are displayed in the GUI."],
+      },
+      reflection: {
+        title: "Prototype scope",
+        body: ["The repository documents the interface and processing pipeline. These values are webcam-based estimates and the project does not report a clinical validation study."],
       },
     },
+  },
+  friends: {
+    tagline: "Guided vocabulary and pronunciation practice for children with Down syndrome.",
+    summary: "An iOS app for vocabulary practice using visual cards, guided activities, and boards parents can customize.",
+    role: "iOS Developer",
+    technologies: ["iOS", "Text-to-Speech"],
+    contributions: ["Implemented text-to-speech for guided pronunciation and vocabulary activities."],
+    published: true,
+    media: [{
+      src: "/projects/friends.png",
+      title: "frienDS app screens",
+      caption: "Guided vocabulary exercises, creative boards, and activity instructions for parents.",
+      alt: "Four frienDS iOS screens showing guided vocabulary activities and creative boards",
+    }],
+    sections: {
+      solution: {
+        title: "Guided practice",
+        body: ["Families can choose a prepared activity or arrange their own cards on a board. Text-to-speech lets children hear the words as they practice."],
+      },
+    },
+  },
+  "journeo-travel-document-extraction": {
+    summary: "Journeo uses an LLM to extract metadata from travel documents so users can organize them with less manual entry.",
+    role: "iOS Developer · LLM Integration",
+    contributions: ["Integrated LLM-based metadata extraction into the travel document workflow."],
+    published: true,
+    media: [{
+      src: "/projects/journease.png",
+      title: "Travel document app preview",
+      caption: "Shared interface preview with JournEase.",
+      alt: "iOS screens for organizing travel documents and reminders",
+    }],
+    sections: {
+      implementation: {
+        title: "Document metadata extraction",
+        body: ["I connected an LLM to the document intake workflow so Journeo could extract metadata and use it to support document organization."],
+      },
+    },
+  },
+  "website-pplk-2024": {
+    title: "PPLK ITERA 2024",
+    year: "2024",
+    role: "Front-End Developer",
+    summary: "Front-end development for the PPLK ITERA 2024 website, translating UI designs into responsive web pages.",
+    contributions: ["Translated UI designs into web pages, focusing on layout and visual consistency."],
+    published: true,
+    media: projectImagePlaceholder,
+    sections: {},
+  },
+  "personal-portfolio-2025": {
+    year: "2025",
+    role: "Front-End Developer",
+    summary: "The 2025 portfolio brings together a personal profile, projects, and skills in a responsive Next.js site.",
+    contributions: ["Built the site with reusable components, a dark interface, animations, and GitHub statistics."],
+    media: projectImagePlaceholder,
+    links: { repository: "https://github.com/akuayip/portofolio" },
+    sections: {},
   },
 };
 

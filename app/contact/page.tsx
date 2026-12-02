@@ -9,7 +9,7 @@
     return (
       <section className="contact-page shell">
         <p className="eyebrow">CONTACT · LET&apos;S CONNECT</p>
-        <h1>Let&apos;s make the next<br />question worth answering.</h1>
+        <h1>Let&apos;s make the next<br />{" "}question worth answering.</h1>
         <p className="contact-lead">I&apos;m open to thoughtful conversations about AI/ML research, product work, and useful experiments.</p>
         <div className="contact-grid">
           <Link href={`mailto:${profile.email}`}><Mail size={21} /><span>EMAIL</span><strong>{profile.email}</strong><small>Send an email ↗</small></Link>
